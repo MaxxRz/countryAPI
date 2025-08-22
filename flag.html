@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flags</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap"
+        rel="stylesheet">
+    <script>
+        // Se ejecuta antes de que cargue el CSS
+        (() => {
+            const theme = localStorage.getItem("theme") || "light";
+            if (theme == "dark") {
+                document.documentElement.classList.add("darkmode");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="">
+    <div class="top">
+        <div class="topBody">
+            <p>where in the world?</p>
+            <div class="themeMode">
+                <button>
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="#000000"
+                            viewBox="0 0 256 256">
+                            <path
+                                d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z">
+                            </path>
+                        </svg>
+                    </span>
+                    <p>Dark Mode</p>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="containerBody">
+        <div class="indexOptions">
+            <div class="flagOptions">
+                <button class="backFlag">
+                    <a href="index.html">
+                        <div class="backFlagImg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="#000000"
+                                viewBox="0 0 256 256">
+                                <path
+                                    d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z">
+                                </path>
+                            </svg>
+                        </div>
+                        Back
+                    </a>
+                </button>
+            </div>
+        </div>
+        <div class="containerOneFlag">
+            <div class="oneFlagImg">
+                <img src="" alt="">
+            </div>
+            <div class="oneFlagBody">
+                <h2 id="name"></h2>
+                <div class="oneFlagData">
+                    <p>Native Name: <span id="native"></span></p>
+                    <p>Population: <span id="population"></span></p>
+                    <p>Region: <span id="region"></span></p>
+                    <p>Sub Region: <span id="subregion"></span></p>
+                    <p>Capital: <span id="capital"></span></p>
+                </div>
+                <div class="oneFlagData">
+                    <p>Top Level Domain: <span id="topLevelDomain"></span></p>
+                    <p>Currencies: <span id="currencies"></span></p>
+                    <p>Languages: <span id="lenguages"></span></p>
+                </div>
+
+                <div class="oneFlagBorder">
+                    <p>Border Countries: </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/flag.js"></script>
+    <script src="scripts/changeTheme.js"></script>
+</body>
+
+</html>

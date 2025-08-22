@@ -1,0 +1,484 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --Grey950: hsl(200, 15%, 8%);
+    --Grey400: hsl(0, 0%, 50%);
+    --Grey200: hsl(0, 0%, 84%);
+    --Grey50: hsl(0, 0%, 97%);
+    
+
+    --modeElement: hsl(0, 100%, 100%);
+    --modeBackground: hsl(0, 0%, 99%);
+    --colorText: hsl(200, 15%, 8%);
+
+    --paddingMargin: 1.5rem;
+    --paddingHorizont: 1.5rem;
+    --paddingVertial: .8rem;
+
+
+    --shadow: 0px 0px 20px 2px rgba(0, 0, 0, .1);
+
+
+}
+
+.darkmode {
+    /* (Dark Mode Elements) */
+    --modeElement: hsl(209, 23%, 22%);
+    /* (Dark Mode Background) */
+    --modeBackground: hsl(207, 26%, 17%);
+    --colorText: #fff;
+    --shadow: 0px 0px 20px 2px rgba(0, 0, 0, .15);
+}
+
+body {
+    font-family: "Nunito Sans", sans-serif;
+    background-color: var(--modeBackground);
+    color: var(--colorText);
+    transition: all .2s;
+}
+
+body a {
+    text-decoration: none;
+    color: var(--colorText);
+}
+
+.top {
+    box-shadow: var(--shadow);
+    background-color: var(--modeElement);
+}
+
+.topBody {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 5rem;
+    padding: 0 var(--paddingMargin);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--colorText);
+}
+
+.themeMode button {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    font-size: inherit;
+    cursor: pointer;
+    color: var(--colorText);
+    font-size: 1rem;
+}
+
+.themeMode span {
+    height: 1.5rem;
+    padding-right: .5rem;
+}
+
+.themeMode span svg {
+    fill: var(--colorText);
+}
+
+
+
+/* ====== SEARCH ====== */
+
+.containerBody {
+    margin: calc(var(--paddingMargin)) auto;
+    padding: var(--paddingMargin);
+    max-width: 1440px;
+}
+
+
+.search,
+.selectFilter,
+.filterOptions,
+.containerPagination,
+.backFlag a {
+    box-shadow: var(--shadow);
+    padding: var(--paddingVertial) var(--paddingHorizont);
+    border-radius: 5px;
+    display: flex;
+    background-color: var(--modeElement);
+}
+
+.search {
+    width: 100%;
+}
+
+.searchImg {
+    width: 1.5rem;
+}
+
+.searchImg svg {
+    fill: var(--colorText);
+}
+
+.search input {
+    border: none;
+    width: 100%;
+    padding-left: var(--paddingHorizont);
+    background-color: var(--modeElement);
+    color: var(--colorText);
+}
+
+.search input::placeholder {
+    color: var(--colorText);
+}
+
+.darkmode .search input::placeholder {
+    color: var(--Grey400);
+}
+
+.search input:focus-visible {
+    outline: 0px;
+}
+
+
+.searchOptions>div {
+    height: 4rem;
+}
+
+/* ====== FILTER ====== */
+.filter {
+    margin-top: var(--paddingMargin);
+    position: relative;
+}
+
+.selectFilter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    cursor: pointer;
+    height: 100%;
+}
+
+.filterImg {
+    height: 1.2rem;
+    margin-left: var(--paddingHorizont);
+    transition: transform .2s;
+}
+
+.filterImg svg {
+    fill: var(--colorText);
+}
+
+.selectFilterActiv+.filterOptions {
+    display: block;
+}
+
+.selectFilterActiv .filterImg {
+    transform: rotate(180deg);
+}
+
+.filterOptions {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background-color: var(--modeElement);
+    top: calc(100% + var(--paddingMargin));
+    z-index: 99;
+}
+
+.filterOptions li {
+    cursor: pointer;
+    list-style: none;
+    padding-bottom: var(--paddingVertial);
+}
+
+.filterOptions li:last-child {
+    padding-bottom: 0;
+}
+
+.filterOptions li:hover {
+    font-weight: 800;
+}
+
+
+
+/* ====== CARD ====== */
+.containerFlags {
+    margin: calc(var(--paddingMargin) * 2) var(--paddingHorizont);
+    display: grid;
+    grid-gap: 5rem;
+
+}
+
+.containerCard {
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+    background-color: var(--modeElement);
+}
+
+.containerCardImg {
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+}
+
+.containerCardImg img {
+    width: 100%;
+    height: 100%;
+}
+
+.containerCardBody {
+    height: 14rem;
+    position: relative;
+    padding: var(--paddingHorizont);
+}
+
+.containerCardBody>div {
+    position: absolute;
+    padding-right: var(--paddingHorizont);
+    bottom: var(--paddingHorizont);
+}
+
+.contry {
+    font-size: 1.4rem;
+    font-weight: 800;
+    padding-bottom: var(--paddingVertial);
+}
+
+.data div {
+    display: flex;
+    padding-bottom: calc(var(--paddingVertial) / 2);
+    font-size: .9rem;
+}
+
+.data div span {
+    font-weight: 600;
+    padding-right: .5rem;
+}
+
+
+
+/* ====== PAGINACION ====== */
+.containerPagination {
+    justify-content: space-between;
+    font-size: 1rem;
+    max-width: 1440px;
+}
+
+.containerPagination div {
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    -webkit-user-select: none;
+    /* Safari */
+    -moz-user-select: none;
+    /* Firefox */
+    -ms-user-select: none;
+    /* IE 10+ */
+    user-select: none;
+}
+
+.containerPagination div:not(:nth-child(2)) {
+    cursor: pointer;
+}
+
+.containerPagination div:nth-child(2) {
+    color: var(--Grey400);
+    flex: 3;
+}
+
+.containerPagination svg {
+    height: 1.5rem;
+    transition: all .2s;
+    stroke: var(--colorText);
+    fill: var(--colorText);
+}
+
+.containerPagination div:hover svg {
+    stroke-width: 10;
+}
+
+.paginationActiv {
+    color: var(--colorText);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+
+
+
+
+
+/* ========!!!!! ONE FLAG DATA !!!!! ======== */
+.backFlag {
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    color: var(--colorText);
+    background-color: transparent;
+
+}
+
+.backFlag a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.backFlagImg {
+    width: 1.5rem;
+    margin-right: 1rem;
+}
+
+.backFlagImg svg {
+    width: 100%;
+    fill: var(--colorText);
+    stroke: var(--colorText);
+}
+
+
+
+
+.containerOneFlag {
+    margin: calc(var(--paddingMargin) * 2) 0;
+}
+
+
+
+
+.oneFlagImg,
+.oneFlagBody {
+    width: 100%;
+    max-width: 450px;
+}
+
+.oneFlagImg img {
+    width: 100%;
+    box-shadow: var(--shadow);
+}
+
+.oneFlagBody {
+    margin-top: calc(var(--paddingMargin) * 2);
+    color: var(--colorText);
+}
+
+.oneFlagBody>div {
+    margin-top: var(--paddingMargin);
+}
+
+.oneFlagBody p {
+    font-weight: bold;
+    line-height: 2;
+}
+
+.oneFlagBody span {
+    font-weight: 400;
+}
+
+
+
+.oneFlagBorder {
+    width: 100%;
+}
+
+
+
+.border {
+    display: inline-block;
+    box-shadow: var(--shadow);
+    border-radius: 5px;
+    padding: calc(var(--paddingVertial) / 2) var(--paddingHorizont);
+    margin-top: var(--paddingVertial);
+    margin-right: var(--paddingMargin);
+    background-color: var(--modeElement);
+}
+
+
+
+
+
+
+
+@media screen and (min-width: 650px) {
+
+
+    .searchOptions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .search {
+        width: 50%;
+        max-width: 550px;
+    }
+
+    .filter {
+        margin-top: 0;
+    }
+
+    .containerFlags {
+        margin-top: calc(var(--paddingMargin) * 2);
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .containerOneFlag {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--paddingMargin) * 2);
+    }
+
+    .oneFlagBody {
+        margin-top: 0;
+    }
+
+}
+
+@media screen and (min-width: 950px) {
+    .containerFlags {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .containerPagination {
+        margin: calc(var(--paddingMargin) * 3) auto var(--paddingMargin);
+    }
+
+    .containerOneFlag {
+        gap: calc(var(--paddingMargin) * 4);
+    }
+
+    .oneFlagImg {
+        width: 50%;
+        max-width: 40%;
+    }
+
+    .oneFlagBody {
+        display: grid;
+        grid-template-columns: auto auto;
+        max-width: 50%;
+    }
+
+    .oneFlagBody h2,
+    .oneFlagBorder {
+        grid-column: 1 / span 2;
+    }
+
+    .oneFlagBody .oneFlagBorder {
+        margin-top: calc(var(--paddingMargin) * 2);
+    }
+}
+
+@media screen and (min-width: 1250px) {
+    .containerFlags {
+        grid-template-columns: repeat(4, 4fr);
+        margin-left: 0;
+        margin-right: 0;
+        grid-gap: 3rem;
+    }
+
+}
